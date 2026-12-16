@@ -64,15 +64,23 @@ body {
   padding-top: var(--nav-h);
 }
 
-/* Full-page photo behind everything. A fixed pseudo-element is used instead
-   of background-attachment: fixed, which iOS Safari ignores; it also covers
-   tall phone screens completely. */
+/* Full-page photo behind everything, scrolling along with the page.
+   - The layer fills the screen, so no black area appears on any device.
+   - The photo is scaled to fill the screen width and to be at least 140% of
+     the screen height (98vh wide ≈ 140vh tall for this 0.70 aspect ratio),
+     so there is always some photo left to scroll through, even on phones.
+   - A small script sets --bg-y from 0% (page top) to 100% (page bottom):
+     the top of the photo shows at the top of the page, the bottom of the
+     photo at the end, and the photo moves with the text in between. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: url("Images/background.jpeg") center 30% / cover no-repeat;
+  background-image: url("Images/background.jpeg");
+  background-repeat: no-repeat;
+  background-size: max(100vw, 98vh) auto;
+  background-position: 50% var(--bg-y, 0%);
 }
 
 img { max-width: 100%; height: auto; display: block; }
