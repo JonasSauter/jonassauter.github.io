@@ -426,9 +426,21 @@ h3 {
   height: auto;
 }
 
+/* title of each research highlight, between the plot and its text */
+.slide-title {
+  max-width: 62rem;
+  width: 100%;
+  margin: var(--space-m) 0 0;
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--heading);
+  text-align: left;
+}
+
 .caption {
   max-width: 62rem;
-  margin-top: var(--space-m);
+  margin-top: var(--space-xs);
   padding-right: 0.75rem;              /* keep text clear of the scrollbar */
   font-size: var(--fs-small);
   line-height: 1.7;
