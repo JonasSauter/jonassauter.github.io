@@ -10,7 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="preload" href="Images/background-web.jpg" as="image">
-  <link rel="stylesheet" href="style.css">
+  <!-- bump ?v= after changing style.css so browsers don't use a cached old copy -->
+  <link rel="stylesheet" href="style.css?v=4">
+
 </head>
 
 <body>
@@ -131,7 +133,23 @@
             <a href="Images/bd_radii.png" target="_blank" rel="noopener noreferrer">
               <img class="slide-content" src="Images/bd_radii.png" alt="Brown dwarf radii measured with VLTI/GRAVITY+">
             </a>
-            <div class="caption">TBD</div>
+            <div class="caption">Measuring brown dwarf radii provides an important test of our understanding of their internal structure and evolution, with implications for both brown dwarfs and giant planets.
+              As objects bridging the gap between stars and planets, brown dwarfs share many of the same physical processes as gas giants. They are born with large radii and gradually contract and cool as they age.
+              However, observations of transiting brown dwarfs have revealed that many appear systematically larger than predicted by evolutionary models.
+              Several mechanisms, including stellar irradiation and inhibited cooling, have been proposed to explain this discrepancy, but their relative importance remains uncertain.
+              <br>
+              WISE 1049 (Luhman 16) A/B offers a unique opportunity to directly measure the radii of free-floating brown dwarfs using optical interferometry.
+              Located just 2 pc away, this binary system hosts the closest known brown dwarfs and can now be spatially resolved with GRAVITY+ at the Very Large Telescope Interferometer (VLTI),
+              thanks to its new Laser Guide Star (LGS) Adaptive Optics (AO) system.
+              <br>
+              Using just a single exposure for each component, we measure radii of
+              <span class="nowrap">1.24<span class="pm"><sup>+0.20</sup><sub>−0.22</sub></span>&nbsp;R<sub>J</sub></span> and
+              <span class="nowrap">1.3<span class="pm"><sup>+0.4</sup><sub>−0.6</sub></span>&nbsp;R<sub>J</sub></span> for Luhman 16 A and B, respectively.
+              These measurements are still consistent with evolutionary model predictions.
+              Further observations will help determine whether this agreement holds or whether these nearby brown dwarfs also exhibit the radius discrepancies found in transiting systems.
+              <br>
+              Looking further ahead, extending the VLTI to kilometre-scale baselines could enable the first direct interferometric radius measurements of exoplanets.
+              This would open an entirely new window into the study of giant-planet interiors and evolution, providing a direct way to test our understanding of their formation.</div>
           </div>
 
           <button class="slide-arrow prev" aria-label="Previous">‹</button>
@@ -246,6 +264,9 @@
       function show(n) {
         slides.forEach((s, i) => s.classList.toggle('active', i === n));
         dots.forEach((d, i) => d.classList.toggle('active', i === n));
+        // start each newly shown caption at its top
+        const caption = slides[n].querySelector('.caption');
+        if (caption) caption.scrollTop = 0;
       }
 
       function next() { current = (current + 1) % slides.length; show(current); }

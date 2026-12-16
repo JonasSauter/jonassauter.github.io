@@ -428,12 +428,45 @@ h3 {
 
 .caption {
   max-width: 62rem;
-  padding-top: var(--space-m);
+  margin-top: var(--space-m);
+  padding-right: 0.75rem;              /* keep text clear of the scrollbar */
   font-size: var(--fs-small);
   line-height: 1.7;
   color: var(--ink);
   text-align: justify;
   hyphens: auto;
+
+  /* long captions scroll inside the slide instead of stretching the box */
+  max-height: clamp(11rem, 35vh, 20rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;        /* don't scroll the page when the caption hits its end */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(37, 120, 164, 0.6) transparent;
+}
+
+.caption::-webkit-scrollbar { width: 6px; }
+.caption::-webkit-scrollbar-thumb {
+  background: rgba(37, 120, 164, 0.6);
+  border-radius: 3px;
+}
+
+/* value with asymmetric errors, e.g. 1.24 +0.20 / −0.22 stacked */
+.nowrap { white-space: nowrap; }
+
+.pm {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  margin-left: 0.1em;
+  font-size: 0.72em;
+  line-height: 1.05;
+  text-align: left;
+}
+
+.pm sup, .pm sub {
+  font-size: inherit;
+  vertical-align: baseline;
+  line-height: inherit;
 }
 
 .slide-arrow {
