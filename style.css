@@ -1,11 +1,45 @@
-html, body {
-  height: 100%;
+/* ------------------------------------------------------------------
+   Fluid sizing
+   clamp(MIN, PREFERRED, MAX): values scale with the viewport width
+   between a mobile minimum (~360px screens) and a desktop maximum
+   (~1600px+ screens). rem units keep browser zoom / font settings working.
+   ------------------------------------------------------------------ */
+:root {
+  --fs-base:    clamp(1rem, 0.85rem + 0.55vw, 1.5rem);    /* body text: 16px -> 24px */
+  --fs-small:   clamp(0.9rem, 0.8rem + 0.4vw, 1.3rem);    /* captions */
+  --fs-nav:     clamp(1rem, 0.75rem + 1.1vw, 2rem);       /* nav links: 16px -> 32px */
+  --fs-h1:      clamp(1.9rem, 1.3rem + 2.6vw, 3.6rem);
+  --fs-h2:      clamp(1.4rem, 1.05rem + 1.5vw, 2.4rem);
+  --fs-h3:      clamp(1.15rem, 0.95rem + 0.9vw, 1.8rem);
+
+  --space-xs:   clamp(0.25rem, 0.2rem + 0.25vw, 0.5rem);
+  --space-s:    clamp(0.5rem, 0.4rem + 0.5vw, 1rem);
+  --space-m:    clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
+  --space-l:    clamp(1.25rem, 0.8rem + 2vw, 2.75rem);
+
+  --gutter:     clamp(0.5rem, 0.2rem + 1.5vw, 2rem);      /* gap between page edge and container */
+  --nav-h:      clamp(3rem, 2.4rem + 2.2vw, 4.5rem);
+  --profile:    clamp(140px, 10vw + 100px, 300px);
+  --slide-img-h: clamp(180px, 40vw, 520px);               /* image area of the slideshow */
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
   scroll-behavior: smooth;
+  /* anchor links land below the fixed nav instead of underneath it */
+  scroll-padding-top: calc(var(--nav-h) + var(--space-s));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
+  margin: 0;
+  padding-top: var(--nav-h);
   font-family: Arial, sans-serif;
-  font-size: 27px;
+  font-size: var(--fs-base);
   line-height: 1.6;
   color: #333;
   /* Full-page background image: ensure filename matches Images/ */
@@ -19,15 +53,22 @@ body {
   background-attachment: scroll;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------------- Navigation ---------------- */
 .top-nav {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 70px;
+  height: var(--nav-h);
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0 var(--gutter);
   background: #ffffff;
   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
   z-index: 1000;
@@ -35,7 +76,9 @@ body {
 
 .top-nav ul {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.5rem, 0.1rem + 2vw, 2rem);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -44,43 +87,70 @@ body {
 .top-nav a {
   color: #333;
   text-decoration: none;
-  padding: 8px 6px;
-  font-size: 42px;
-  transition: color 0.15s ease, border-bottom 0.15s ease;
+  padding: var(--space-xs) var(--space-xs);
+  font-size: var(--fs-nav);
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.top-nav a:hover {
+  border-bottom-color: #999;
 }
 
 .top-nav a.active {
   font-weight: 700;
-  border-bottom: 2px solid #333;
+  border-bottom-color: #333;
 }
 
+/* ---------------- Layout ---------------- */
 .container {
-  max-width: 1500px;
-  margin: 40px auto 40px;
-  padding: 20px;
+  width: min(1500px, 100% - 2 * var(--gutter));
+  margin: var(--space-l) auto;
+  padding: var(--space-m);
   background: rgba(255,255,255,0.80);
 }
 
 header {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: var(--space-l);
 }
 
 h1 {
-  margin-bottom: 5px;
+  font-size: var(--fs-h1);
+  line-height: 1.2;
+  margin: var(--space-s) 0 var(--space-xs);
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.25;
+  margin: var(--space-l) 0 var(--space-s);
 }
 
 h3 {
-  font-size: 1.2em;
-  margin: 20px 0 10px;
+  font-size: var(--fs-h3);
+  margin: var(--space-m) 0 var(--space-s);
+}
+
+p {
+  margin: var(--space-s) 0;
+}
+
+ul {
+  padding-left: clamp(1.1rem, 0.8rem + 1.2vw, 2.5rem);
+}
+
+.section-content li + li {
+  margin-top: var(--space-xs);
 }
 
 .section-content {
   background: rgba(255,255,255,0.7);
   border-radius: 10px;
-  padding: 15px;
-  margin: 10px 0;
+  padding: var(--space-m);
+  margin: var(--space-s) 0;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  overflow-wrap: break-word;
 }
 
 #contact .section-content {
@@ -99,122 +169,111 @@ h3 {
 .subsection {
   background: rgba(255,255,255,0.2);
   border-radius: 8px;
-  padding: 10px;
-  margin: 10px 0;
+  padding: var(--space-s) var(--space-m);
+  margin: var(--space-s) 0;
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
 
 .profile {
-  width: 300px;
-  height: 300px;
+  width: var(--profile);
+  height: var(--profile);
   border-radius: 50%;
   object-fit: cover;
   display: block;
-  margin: 12px auto;
+  margin: var(--space-s) auto;
   box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
 
-
-/* Slideshow styles for research section */
+/* ---------------- Research slideshow ----------------
+   All slides are stacked in one grid cell, so the box is as tall as the
+   tallest slide at the current width (no fixed height, no jumping).
+   ---------------------------------------------------- */
 .slideshow {
   position: relative;
-  width: 1200px;       /* fixed box width (responsive via max-width) */
-  height: 800px;      /* fixed box height */
-  max-width: 100%;
-  margin: 0 auto 20px;
-  background: transparent;   /* transparent box */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  display: grid;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto var(--space-s);
 }
 
 .slide {
-  display: none;
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-  text-align: center;
+  grid-area: 1 / 1;
+  display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.4s ease, visibility 0.4s;
 }
 
 .slide.active {
-  display: flex;
+  visibility: visible;
+  opacity: 1;
 }
 
-.slide-content {
-  display: block;
-  max-width: 100%;
-  max-height: calc(100% - 300px); /* leave room for caption */
-  width: auto;
-  height: auto;
-  margin: 0 auto;
-}
-
-/* Ensure anchors that wrap slides center their content vertically */
 #research-slideshow .slide > a {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: calc(100% - 300px); /* same available area as slide-content max-height */
+  width: 100%;
+  height: var(--slide-img-h);
+  /* keep the image clear of the arrow buttons */
+  padding: 0 clamp(2.25rem, 1.5rem + 3vw, 4.5rem);
 }
 
-/* Let embedded objects and images scale to the available area without cropping */
 #research-slideshow .slide-content {
+  display: block;
   max-width: 100%;
   max-height: 100%;
   width: auto;
   height: auto;
 }
 
-#research-slideshow object.slide-content {
-  width: auto;
-  height: 100%;
-}
-
-#research-slideshow img.slide-content {
-  width: auto;
-  max-height: 100%;
-}
-
 .caption {
-  height: auto;
-  padding: 8px 12px;
+  padding: var(--space-s) var(--space-xs) 0;
   text-align: justify;
-  color: #000; /* black caption text */
-  background: transparent;
-  font-size: 24px;
-  max-height: 300px;
-  overflow-y: auto;
+  hyphens: auto;
+  color: #000;
+  font-size: var(--fs-small);
 }
 
 .slide-arrow {
   position: absolute;
-  top: 50%;
+  /* centred on the image area, not on image + caption */
+  top: calc(var(--slide-img-h) / 2);
   transform: translateY(-50%);
+  z-index: 1;
   background: rgba(0,0,0,0.6);
   color: #fff;
   border: none;
-  padding: 8px 12px;
-  font-size: 42px;
+  padding: var(--space-xs) var(--space-s);
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem);
+  line-height: 1;
   cursor: pointer;
   border-radius: 4px;
-  opacity: 0.8; /* always visible */
+  opacity: 0.8;
   transition: opacity 0.2s ease;
 }
 
 .slideshow:hover .slide-arrow { opacity: 1; }
 
-.slide-arrow.prev { left: 10px; }
-.slide-arrow.next { right: 10px; }
+.slide-arrow.prev { left: 0; }
+.slide-arrow.next { right: 0; }
 
-/* On touch devices show arrows since hover isn't available */
-@media (hover: none) {
-  .slide-arrow { opacity: 0.8; }
-}
-
+/* ---------------- Footer ---------------- */
 footer {
   text-align: right;
+  font-size: var(--fs-small);
+}
+
+/* ---------------- Small phones ---------------- */
+@media (max-width: 480px) {
+  .caption {
+    text-align: left;   /* justified text leaves big gaps on narrow screens */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .slide { transition: none; }
 }
