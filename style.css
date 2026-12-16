@@ -180,6 +180,12 @@ p { margin: 0 0 1em; }
 .hero-subtitle {
   font-size: var(--fs-lead);
   color: var(--muted);
+  margin: 0 0 0.3em;
+}
+
+.hero-email {
+  font-size: var(--fs-base);
+  font-weight: 500;
   margin: 0 0 var(--space-m);
 }
 
