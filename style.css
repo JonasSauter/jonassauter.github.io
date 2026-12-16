@@ -59,28 +59,20 @@ body {
   font-size: var(--fs-base);
   line-height: 1.75;
   color: var(--ink);
-  background: #000;
   -webkit-font-smoothing: antialiased;
   padding-top: var(--nav-h);
-}
 
-/* Full-page photo behind everything, scrolling along with the page.
-   - The layer fills the screen, so no black area appears on any device.
-   - The photo is scaled to fill the screen width and to be at least 140% of
-     the screen height (98vh wide ≈ 140vh tall for this 0.70 aspect ratio),
-     so there is always some photo left to scroll through, even on phones.
-   - A small script sets --bg-y from 0% (page top) to 100% (page bottom):
-     the top of the photo shows at the top of the page, the bottom of the
-     photo at the end, and the photo moves with the text in between. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image: url("Images/background.jpeg");
-  background-repeat: no-repeat;
-  background-size: max(100vw, 98vh) auto;
-  background-position: 50% var(--bg-y, 0%);
+  /* Static background that scrolls with the page:
+     1. a gradient laid over the photo that fades its lower half to black,
+     2. the photo, scaled to the full page width,
+     3. black for the rest of the page below the photo.
+     The gradient layer is exactly as tall as the photo: 142.86vw is the
+     photo's height at full width (aspect ratio 2743 / 1920 = 1.4286). */
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.6) 75%, #000 97%)
+      center top / 100% 142.86vw no-repeat,
+    url("Images/background-web.jpg") center top / 100% auto no-repeat,
+    #000;
 }
 
 img { max-width: 100%; height: auto; display: block; }
