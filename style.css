@@ -59,8 +59,20 @@ body {
   font-size: var(--fs-base);
   line-height: 1.75;
   color: var(--ink);
-  background: var(--bg);
+  background: #000;
   -webkit-font-smoothing: antialiased;
+  padding-top: var(--nav-h);
+}
+
+/* Full-page photo behind everything. A fixed pseudo-element is used instead
+   of background-attachment: fixed, which iOS Safari ignores; it also covers
+   tall phone screens completely. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("Images/background.jpeg") center 30% / cover no-repeat;
 }
 
 img { max-width: 100%; height: auto; display: block; }
@@ -140,37 +152,38 @@ p { margin: 0 0 1em; }
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
 }
 
-/* ---------------- Hero ---------------- */
-.hero {
-  position: relative;
-  color: #fff;
-  background:
-    linear-gradient(100deg, rgba(8, 14, 20, 0.92) 0%, rgba(8, 14, 20, 0.75) 45%, rgba(8, 14, 20, 0.35) 100%),
-    url("Images/background.jpeg") center 35% / cover no-repeat,
-    var(--navy);
-  padding: calc(var(--nav-h) + var(--space-xl)) 0 var(--space-xl);
+/* ---------------- White boxes ----------------
+   The header and every section are white boxes floating on the photo.
+   -------------------------------------------- */
+.hero,
+.section {
+  width: min(var(--wrap), 100% - 2 * var(--gutter));
+  margin: var(--space-l) auto;
+  padding: var(--space-l) clamp(1rem, 0.4rem + 3vw, 3.5rem);
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 10px;
+  box-shadow: 0 0.75rem 2.5rem rgba(0, 0, 0, 0.35);
 }
 
-.hero-inner {
-  width: min(var(--wrap), 100% - 2 * var(--gutter));
-  margin-inline: auto;
-}
+.section .wrap { width: 100%; }
+
+.hero { text-align: center; }
 
 .hero h1 {
-  color: #fff;
   font-size: var(--fs-hero);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.05;
-  margin: 0 0 0.25em;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
+  margin: 0 0 0.3em;
 }
 
 .hero-subtitle {
   font-size: var(--fs-lead);
-  color: rgba(255, 255, 255, 0.88);
-  margin: 0 0 var(--space-l);
+  color: var(--muted);
+  margin: 0 0 var(--space-m);
 }
+
+.hero .actions { justify-content: center; }
 
 .actions {
   display: flex;
@@ -189,38 +202,27 @@ p { margin: 0 0 1em; }
   letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1;
-  color: var(--navy);
-  background: var(--cream);
-  border: 1px solid var(--cream);
-  border-radius: 4px;
+  color: #fff;
+  background: var(--accent-deep);
+  border: 1px solid var(--accent-deep);
+  border-radius: 999px;
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .button:hover {
-  color: var(--navy);
-  background: #fff;
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
   transform: translateY(-1px);
 }
 
 .button-ghost {
-  color: #fff;
+  color: var(--accent-deep);
   background: transparent;
-  border-color: rgba(255, 255, 255, 0.6);
 }
 
 .button-ghost:hover {
   color: #fff;
-  background: rgba(255, 255, 255, 0.12);
-}
-
-/* ---------------- Sections ---------------- */
-.section {
-  padding: var(--space-xl) 0;
-  background: var(--bg);
-}
-
-.section-alt {
-  background: var(--bg-alt);
 }
 
 .section-title {
@@ -249,7 +251,7 @@ h3 {
 .card {
   background: #fff;
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
 }
 
 /* light box with accent bar on the left */
@@ -456,7 +458,7 @@ h3 {
 
 /* ---------------- Footer ---------------- */
 .site-footer {
-  background: var(--navy);
+  background: var(--navy-glass);
   color: rgba(255, 255, 255, 0.75);
   text-align: center;
   font-size: var(--fs-small);
